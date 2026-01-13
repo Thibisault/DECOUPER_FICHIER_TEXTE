@@ -1,0 +1,11 @@
+Get-ChildItem src -Recurse -Include *.ts,*.tsx `
+| Where-Object {
+    $_.FullName -notmatch '\\__tests__\\' -and
+    $_.FullName -notmatch '\\node_modules\\'
+} `
+| ForEach-Object {
+    "`n=============================="
+    "FILE: $($_.FullName.Replace((Get-Location).Path + '\', ''))"
+    "=============================="
+    Get-Content $_.FullName
+} | Out-File monatis_front_dump.txt -Encoding utf8

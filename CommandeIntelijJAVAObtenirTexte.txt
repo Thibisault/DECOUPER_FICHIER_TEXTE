@@ -1,0 +1,12 @@
+Get-ChildItem src\main -Recurse -Include *.java,*.yml,*.yaml,*.properties `
+| Where-Object {
+    $_.FullName -notmatch '\\target\\' -and
+    $_.FullName -notmatch '\\build\\' -and
+    $_.FullName -notmatch '\\.idea\\'
+} `
+| ForEach-Object {
+    "`n=============================="
+    "FILE: $($_.FullName.Replace((Get-Location).Path + '\', ''))"
+    "=============================="
+    Get-Content $_.FullName
+} | Out-File monatis_backend_dump.txt -Encoding utf8
